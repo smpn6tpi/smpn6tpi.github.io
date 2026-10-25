@@ -1,71 +1,48 @@
-//<script type="text/javascript">
-/**
- * showSpecialMessages: Mengambil postingan dari JSON Feed dan merender sebagai item pesan khusus.
- * @param {object} json - Objek JSON Feed dari Blogger.
- */
-function showSpecialMessages(json) {
-    const wrapper = document.getElementById('messageWrapper');
-    if (!wrapper || !json.feed.entry) {
-        // console.log('Message wrapper not found or no data.');
-        return; 
-    }
+(function() {
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
 
-    let htmlContent = '';
+  window.showSpecialMessages = function(json) {
+    const targetContainer = document.getElementById('special-message-root');
+    if (!targetContainer || !json.feed || !json.feed.entry) return;
 
-    json.feed.entry.forEach(entry => {
-        // 1. Ambil Tautan (Link)
-        let postUrl = "#"; // Default ke '#' jika tidak ada link
-        const link = entry.link.find(l => l.rel === 'alternate');
-        if (link) {
-            postUrl = link.href;
-        }
+    const itemsHtml = json.feed.entry.map(entry => {
+      const altLink = entry.link ? entry.link.find(l => l.rel === 'alternate') : null;
+      const postUrl = altLink ? altLink.href : '#';
+      const postTitle = entry.title ? entry.title.$t : 'Pengumuman';
+      const postContent = ('content' in entry) ? entry.content.$t : ('summary' in entry) ? entry.summary.$t : '';
+      const strippedContent = postContent.replace(/<.*?>/g, '');
+      const words = strippedContent.trim().split(/\s+/).filter(Boolean);
+      const snippet = words.length > 0 ? words.slice(0, 10).join(' ') + '...' : 'Klik tombol untuk detail selengkapnya.';
 
-        // 2. Ambil Judul (sebagai H3)
-        const postTitle = entry.title.$t;
-
-        // 3. Ambil Ringkasan/Snippet (sebagai <p>)
-        let postContent = ('content' in entry) ? entry.content.$t : ('summary' in entry) ? entry.summary.$t : "";
-        // Hapus tag HTML
-        const strippedContent = postContent.replace(/<.*?>/g, ""); 
-        // Batasi hingga 30 kata (atau sesuai kebutuhan untuk pesan singkat)
-        const snippet = strippedContent.split(/\s+/).slice(0, 10).join(" ") + "..."; 
-
-        // 4. Bangun HTML untuk Message Item
-        // Note: Gunakan 'postUrl' sebagai link CTA
-        htmlContent += `
-            <div class="message-item">
-                <h3>${postTitle}</h3>
-                <p>${snippet}</p>
-                <a href="${postUrl}" class="cta-button">Lihat Detail</a>
-            </div>
-        `;
-    });
-
-    // Masukkan HTML ke wrapper
-    wrapper.innerHTML = htmlContent+`
-<!--div class="message-item">
-                <h3>Judul</h3>
-                <p>ringkasan</p>
-                <a href="#" class="cta-button">Lihat Detail</a>
-            </div-->
-`;
-
-    // PENTING: Jika Anda memiliki fungsi JS untuk menginisialisasi carousel pesan, 
-    // panggil di sini setelah data dimuat:
-    // initializeMessageCarousel(); 
-}
-//</script>
-/*
-<section class="special-message" id="specialMessage">
-    <div class="message-wrapper" id="messageWrapper">
+      return `
+        <div class="message-item">
+          <h3>${escapeHtml(postTitle)}</h3>
+          <p>${escapeHtml(snippet)}</p>
+          <a href="${postUrl}" class="cta-button">Lihat Detail</a>
         </div>
-    
-    <button class="message-nav-button prev-message" id="prevMessage">❮</button>
-    <button class="message-nav-button next-message" id="nextMessage">❯</button>
-    
-</section>
+      `;
+    }).join('');
 
-<script type="text/javascript" 
-    src="/feeds/posts/default/-/Pengumuman?alt=json-in-script&amp;max-results=3&amp;callback=showSpecialMessages">
-</script>
-*/
+    targetContainer.className = 'special-message';
+    targetContainer.id = 'specialMessage';
+  
+    targetContainer.innerHTML = `
+      <div class="message-wrapper" id="messageWrapper">
+        ${itemsHtml}
+      </div>
+      <button class="message-nav-button prev-message" id="prevMessage" aria-label="Sebelumnya">&#10094;</button>
+      <button class="message-nav-button next-message" id="nextMessage" aria-label="Berikutnya">&#10095;</button>
+    `;
+
+    if (typeof smpn6tpi !== 'undefined' && typeof smpn6tpi.initMessageCarousel === 'function') {
+      smpn6tpi.initMessageCarousel();
+    }
+  };
+})();
