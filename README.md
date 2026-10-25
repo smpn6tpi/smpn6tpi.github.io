@@ -1,1 +1,1 @@
-# smpn6tpi.github.io
+# smpn6tpi.sch.id

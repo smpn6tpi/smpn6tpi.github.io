@@ -7,18 +7,18 @@
     <meta expr:content='data:post.id' itemprop='postId'/>
 
     <b:if cond='data:blog.pageType == &quot;item&quot;'>
-        <div class='breadcrumb'>
-            <a href='/'>Beranda</a>
-            <span>/</span>
-            <b:loop index='position' values='data:post.labels' var='label'>
-                <b:if cond='data:label.name != &quot;_galeri&quot; AND data:label.name != &quot;_slider&quot;'>
-                    <a expr:href='data:label.url'><data:label.name/></a>
-                    <b:if cond='not data:label.isLast'>
-                        <span>/</span>
-                    </b:if>
-                </b:if>
-            </b:loop>
-        </div>
+      <div class='breadcrumb'>
+        <a href='/'>Beranda</a>
+        <span>/</span>
+        <b:loop index='position' values='data:post.labels' var='label'>
+          <b:if cond='data:label.name != &quot;_galeri&quot; AND data:label.name != &quot;_slider&quot;'>
+            <a expr:href='data:label.url'><data:label.name/></a>
+            <b:if cond='not data:label.isLast'>
+              <span>/</span>
+            </b:if>
+          </b:if>
+        </b:loop>
+      </div>
     </b:if>
     
     <a expr:name='data:post.id'/>
@@ -33,32 +33,32 @@
     </b:if>
    
     <b:if cond='data:blog.pageType == &quot;item&quot;'>
-        <div class='post-meta'>Dipostkan pada <data:post.timestamp/></div>
+      <div class='post-meta'>Dipostkan pada <data:post.timestamp/></div>
     </b:if>
     
     <div class='post-header'>
-    <div class='post-header-line-1'/>
+      <div class='post-header-line-1'/>
     </div>
 
     <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
     <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' expr:itemprop='(data:blog.metaDescription ? &quot;&quot; : &quot;description &quot;) + &quot;articleBody&quot;'>
-        <b:if cond='data:blog.pageType != &quot;item&quot; and data:blog.pageType != &quot;static_page&quot;'>
-            <ul class='post-list'>
-                <li>
-                <b:if cond='data:post.firstImageUrl'>
-                    <a expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'><img expr:src='data:post.firstImageUrl'/></a>
-                </b:if>
-                <div class='post-list-content-wrapper'>
-                    <h4><a expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'><data:post.title/></a></h4>
-                    <p class='post-list-snippet'><data:post.snippet/></p>
-                    <a class='read-more' expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'>Selengkapnya</a>
-                </div>
-                </li>
-            </ul>
-        <b:else/>
-            <data:post.body/>
-        </b:if>
-        <div style='clear: both;'/> <!-- clear for photos floats -->
+      <b:if cond='data:blog.pageType != &quot;item&quot; and data:blog.pageType != &quot;static_page&quot;'>
+        <ul class='post-list'>
+          <li>
+            <b:if cond='data:post.firstImageUrl'>
+              <a expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'><img expr:src='data:post.firstImageUrl'/></a>
+            </b:if>
+            <div class='post-list-content-wrapper'>
+              <h4><a expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'><data:post.title/></a></h4>
+              <p class='post-list-snippet'><data:post.snippet/></p>
+              <a class='read-more' expr:href='data:post.link ? data:post.link : data:post.url' rel='nofollow'>Selengkapnya</a>
+            </div>
+          </li>
+        </ul>
+      <b:else/>
+        <data:post.body/>
+      </b:if>
+      <div style='clear: both;'/> <!-- clear for photos floats -->
     </div>
 
     <b:if cond='data:post.hasJumpLink'>
